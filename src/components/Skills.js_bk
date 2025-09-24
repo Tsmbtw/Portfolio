@@ -1,0 +1,25 @@
+const Skills = () => {
+  const skills = ['JavaScript', 'React', 'HTML5', 'CSS3', 'Node.js', 'Git', 'Tailwind CSS', 'Express'];
+
+  return (
+    <section id="skills" className="py-20 px-6 bg-dark-light dark:bg-black/30" data-aos="fade-up">
+      <div className="container mx-auto text-center max-w-4xl">
+        <h2 className="text-3xl md:text-4xl font-bold mb-10 text-primary">Skills</h2>
+        <div className="flex flex-wrap justify-center gap-4">
+          {skills.map((skill, i) => (
+            <div
+              key={i}
+              className="bg-gray-800 dark:bg-gray-900 px-6 py-3 rounded-full text-lg font-medium border border-dark-border hover:bg-primary hover:text-white hover:cursor-pointer transition duration-300"
+              data-aos="fade-up"
+              data-aos-delay={i * 100}
+            >
+              {skill}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Skills;

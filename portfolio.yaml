@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portfolio-app        # ✏️ Change to your app name
+  namespace: default         # ✏️ Optional: change namespace if needed
+  labels:
+    app: portfolio-app       # ✏️ Label for grouping and selection
+spec:
+  replicas: 2                # ✏️ Number of running instances
+  selector:
+    matchLabels:
+      app: portfolio-app     # 🔗 Must match pod template label below
+  template:
+    metadata:
+      labels:
+        app: portfolio-app    # 🔗 Must match selector above
+    spec:
+      containers:
+      - name: portfolio-container  # ✏️ Container name (can be anything meaningful)
+        image: portfolio:1.0   # ✅ REPLACE THIS!
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80  # ✏️ Port your app listens on inside container
+          
+
+---
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: portfolio-app-service
+spec:
+  selector:
+    app: portfolio-app
+  type: LoadBalancer
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 80    # Must match containerPort above
+      nodePort: 30000
